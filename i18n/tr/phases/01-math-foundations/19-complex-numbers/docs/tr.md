@@ -3,7 +3,7 @@
 > -1'in kare kökü hayal edici değil. Dönüşümlerin, frekansların ve sinyal işleme yarısının anahtarıdır.
 
 **Type:** Learn
-**Language:**Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 1, Lessons 01-04 (linear algebra, calculus)
 **Time:** ~60 minutes
 
@@ -426,7 +426,7 @@ freqs = np.fft.fftfreq(128, d=1/128)
 
 ## Gönder
 
-Çık .`code/complex_numbers.py`üretmek için`outputs/skill-complex-arithmetic.md`- Evet .
+Çık .`code/complex_numbers.py`veya `npx tsx code/complex_numbers.ts`üretmek için`outputs/skill-complex-arithmetic.md`- Evet .
 
 ## Egzersizler
 
@@ -439,6 +439,18 @@ freqs = np.fft.fftfreq(128, d=1/128)
 4. **Roots of unity visualization.**Birliğin 8. kökü hesaplayın. Onların sıfıra kadar toplamını kontrol edin.$e^{2\pi i/8}$Bir sonraki kök verir.
 
 5. **Rotation matrix equivalence.**10 rastgele açı ve 10 rastgele nokta için, karmaşık çarpımın 2x2 döngü matrisinde matris-vektor çarpımı ile aynı sonucu verdiğini kontrol edin.
+
+### İpuçlar
+
+**Exercise 1.**Ürünü genişletmek için $i^2 = -1$, sonra üst ve altını eşleşik ile çarparak bölünür .$1 + 3i$Ürünü kontrol edin .`Complex(2, 3) * Complex(4, -1)`: onun `magnitude()`İki büyüklüğün ürünü olmalıdır ve onun `phase()`iki aşamanın toplamına eşit olmalıdır.
+
+**Exercise 2.**İşe devam et .`euler(math.pi / 6)`Bu sayede, bu değerin en yüksek seviyesinin 1'de kalıp en yüksek seviyesinin 30 derece büyüdüğünü kontrol etmeniz gerekir.
+
+**Exercise 3.**Zaman noktalarını  ile yazın .$t = n/32$Ve aramak .`dft`Sadece 0 ila 15 arası kutulara bak, çünkü üst yarısı aynalı bir görüntü.$k$Amplitude sinüs için$A$- Evet .$AN/2$Bin 3'de 16'nin ve Bin 7'de 8'in olacağını bekle.
+
+**Exercise 4.**Arama .`roots_of_unity(8)`Ve kökleri ekleyin: toplamın büyüklüğü 0'ya yakın olmalıdır. Her kökü önceki kökle bölün ve her sonuç eşit olup olmadığını kontrol edin.`euler(2 * math.pi / 8)`- Evet .
+
+**Exercise 5.**Dönüş matrisi [[cos t, -sin t], [sin t, cos t]]. Her açı ve nokta için hesaplayın `euler(t) * Complex(x, y)`ve matris ürünü, sonra en büyük mutlak farkı kaydet.$10^{-15}$- Evet .
 
 ## Anahtar Terimler
 
