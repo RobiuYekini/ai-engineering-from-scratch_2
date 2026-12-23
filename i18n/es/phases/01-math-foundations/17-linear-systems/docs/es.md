@@ -3,7 +3,7 @@
 > Resolución $Ax = b$es el problema más antiguo en matemáticas que aún maneja tu red neuronal.
 
 **Type:** Build
-**Language:**Python
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 1, Lessons 01 (Linear Algebra Intuition), 02 (Vectors & Matrices), 03 (Matrix Transformations)
 **Time:** ~120 minutes
 
@@ -546,6 +546,7 @@ print(f"Ridge weights (sklearn): {ridge_sk.coef_}")
 
 Esta lección produce:
 - `code/linear_systems.py`que contiene implementaciones desde cero de la eliminación de Gaussian, la descomposición de LU, la descomposición de Cholesky, los mínimos cuadrados y la regresión de la cresta
+- `code/linear_systems.ts`Se compara con pequeños solventes de referencia desde cero, porque TypeScript no tiene NumPy.
 - Una demostración de trabajo de que las ecuaciones normales y la Regressión Lineal de sklearn producen los mismos pesos
 
 ## Los ejercicios
@@ -559,6 +560,18 @@ Esta lección produce:
 4. Implemente el algoritmo de gradiente conjugado para una matriz definida positiva simétrica aleatoria de 100x100. Cuente cuántas iteraciones se necesitan para converger a la tolerancia 1e-8.$n$las iteraciones.
 
 5. Tiempo de su solvente Cholesky vs su solvente LU vs `np.linalg.solve`En las matrices definidas positivas simétricas de tamaño 10, 50, 200, 500.
+
+### Indicios
+
+**Exercise 1.**Llamé`gaussian_elimination(A, b)`, entonces`lu_decompose(A)`seguido por `lu_solve(P, L, U, b)`, entonces`np.linalg.solve(A, b)`- Compruebe cada respuesta con`np.allclose(A @ x, b)`y comparar las tres respuestas con `np.allclose`¿ Qué ?
+
+**Exercise 2.**Usar`least_squares_normal`Las respuestas deben ser cercanas a `w_true`- Comparar .`condition_number(X.T @ X)`con`condition_number(X)`: el primero es el cuadrado del segundo, por lo que las ecuaciones normales pierden la mayor precisión.
+
+**Exercise 3.**Espera un número de condición arriba $10^{9}$- Resolver con`np.linalg.solve`y con `ridge_regression(A, b, 0.01)`, luego comparar`np.linalg.norm(x)`Los residuos pueden ser pequeños, pero la solución sin regularización suele tener entradas muy grandes.
+
+**Exercise 4.**Haga una matriz positiva y definida simétrica con `B @ B.T + n * np.eye(n)`, para que cada valor propio sea positivo. Añadir un contador al bucle en su copia de `conjugate_gradient`, luego comprobar que la norma residual final es inferior a 1e-8 y que el recuento es como máximo 100.
+
+**Exercise 5.**Usar lo mismo `B @ B.T + n * np.eye(n)`matrices para los tres solventes y tiempo cada resolver con `time.perf_counter`Cholesky necesita aproximadamente la mitad de la aritmética de LU, por lo que la relación es más clara en los tamaños más grandes.
 
 ## Términos clave
 
