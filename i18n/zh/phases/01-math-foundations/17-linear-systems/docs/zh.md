@@ -3,7 +3,7 @@
 > 解决问题$Ax = b$现在还在运行神经网络的数学中最古老的问题.
 
 **Type:** Build
-**Language:**字符串
+**Languages:** Python, TypeScript
 **Prerequisites:** Phase 1, Lessons 01 (Linear Algebra Intuition), 02 (Vectors & Matrices), 03 (Matrix Transformations)
 **Time:** ~120 minutes
 
@@ -546,6 +546,7 @@ print(f"Ridge weights (sklearn): {ridge_sk.coef_}")
 
 这一课产生了:
 - `code/linear_systems.py`包含从零开始的高斯消除,LU分解,Cholesky分解,最小方形和脊回归的实现
+- `code/linear_systems.ts`它与小的从零开始的参考解决器相比,因为TypeScript没有NumPy.
 - 工作证明正常方程和Skularn的线性回归产生相同的重量
 
 ## 运动
@@ -559,6 +560,18 @@ print(f"Ridge weights (sklearn): {ridge_sk.coef_}")
 4. 运用对100×100随机对称正确的矩阵的结合梯度算法.计算到容量1e-8的结合需要多少次代.$n$它们的重复.
 
 5. 时间你的Cholesky解决器与你的LU解决器`np.linalg.solve`通过对称正确的定数矩阵进行测试,大小为 10, 50, 200, 500. 绘制结果.
+
+### 暗示
+
+**Exercise 1.**电话`gaussian_elimination(A, b)`现在`lu_decompose(A)`接着是`lu_solve(P, L, U, b)`现在`np.linalg.solve(A, b)`检查每一个答案`np.allclose(A @ x, b)`现在,我们可以将这三个答案与`np.allclose`现在,我们要去.
+
+**Exercise 2.**使用`least_squares_normal`对于正常方程和其他方法的三个NumPy函数.`w_true`比较`condition_number(X.T @ X)`随着`condition_number(X)`首先是二次的方体,所以正常方程失去了最精确的.
+
+**Exercise 3.**预计上面的条件号码$10^{9}$解决问题`np.linalg.solve`子`ridge_regression(A, b, 0.01)`然后比较`np.linalg.norm(x)`两种残留物都可能很小,但没有规律化的溶液通常具有非常大的输入.
+
+**Exercise 4.**通过 `B @ B.T + n * np.eye(n)`并且每个自值都是正值的.`conjugate_gradient`检查最终残留标准是否低于1e-8,并且数量最高为100.
+
+**Exercise 5.**使用相同的方法`B @ B.T + n * np.eye(n)`对于三个解决器和时间的矩阵,每个解决器都用`time.perf_counter`乔莱斯基需要大约一半的算法,所以比率在更大的尺寸上最清楚.
 
 ## 关键词
 
